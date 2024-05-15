@@ -10,18 +10,39 @@ DROP SCHEMA public CASCADE;
 
 CREATE SCHEMA storage;
 
-CREATE TABLE storage.warehouses (
+CREATE TABLE storage.measurement_units (
 	id SERIAL PRIMARY KEY,
 	name VARCHAR(100) NOT NULL,
-	description VARCHAR(100)
+	description TEXT
+);
+
+CREATE TABLE storage.measurement_equivalences (
+	id SERIAL PRIMARY KEY,
+	unit_id_1 INTEGER REFERENCES storage.measurement_units(id),
+	unit_id_2 INTEGER REFERENCES storage.measurement_units(id),
+	quantity NUMERIC(10, 2)
+);
+
+CREATE TABLE storage.categories (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(100) NOT NULL,
+	description TEXT
 );
 
 CREATE TABLE storage.products (
 	id SERIAL PRIMARY KEY,
 	name VARCHAR(100) NOT NULL,
 	description TEXT,
-	price NUMERIC(10, 2),
-	stock_quantity INTEGER
+	category_id INTEGER REFERENCES storage.categories(id),
+	measurement_unit_id INTEGER REFERENCES storage.measurement_units(id),
+	latest_price NUMERIC(10, 2)
+);
+
+
+CREATE TABLE storage.warehouses (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(100) NOT NULL,
+	description VARCHAR(100)
 );
 
 CREATE TABLE storage.inventory (
