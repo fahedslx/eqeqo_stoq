@@ -1,4 +1,4 @@
-# CHOLITO CHILL DATABASE
+# Cholito Chill Database
 
 ## Setup
 
