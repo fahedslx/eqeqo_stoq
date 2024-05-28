@@ -1,18 +1,16 @@
--- structure
-\i './structure/db.sql'
-\i './structure/storage.sql'
-\i './structure/manufacturing.sql'
-\i './structure/transactions.sql'
+\i './general/db.sql'
 
--- content
-\i './content/storage.sql'
-\i './content/manufacturing.sql'
-\i './content/transactions.sql'
+\i './storage/structure.sql'
+\i './storage/procedures.sql'
+\i './storage/content.sql'
 
--- procedures
--- \i './procedures/storage.sql'
-\i './procedures/manufacturing.sql'
--- \i './procedures/transactions.sql'
+\i './manufacturing/structure.sql'
+\i './manufacturing/procedures.sql'
+\i './manufacturing/content.sql'
+
+\i './transactions/structure.sql'
+\i './transactions/procedures.sql'
+\i './transactions/content.sql'
 
 -- test
-\i './test.sql'
+-- \i './test.sql'

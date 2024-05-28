@@ -2,7 +2,7 @@
 select
   *
 from
-  storage.wares
+  storage.supplies
 order
   by name;
 

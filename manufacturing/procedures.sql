@@ -1,0 +1,63 @@
+CREATE OR REPLACE PROCEDURE manufacturing.link_recipe_to_supply(
+	p_supply_name TEXT,
+	p_result_amount NUMERIC,
+	p_result_unit TEXT
+) AS
+$$
+DECLARE
+	v_supply_id INT;
+	v_recipe_id INT;
+	v_unit_id INT;
+BEGIN
+	-- Check if the supply exists
+	SELECT id INTO v_supply_id FROM storage.supplies WHERE name = p_supply_name;
+	IF NOT FOUND THEN
+		RAISE EXCEPTION 'Supply % not found.', p_supply_name;
+	END IF;
+
+	-- Check if the unit exists
+	SELECT id INTO v_unit_id FROM storage.measure_units WHERE symbol = p_result_unit;
+	IF NOT FOUND THEN
+		RAISE EXCEPTION 'Unit % not found.', p_result_unit;
+	END IF;
+
+	-- Insert the recipe and link it to the supply
+	INSERT INTO manufacturing.recipes (result_supply_id, result_amount, result_unit_id)
+	VALUES (v_supply_id, p_result_amount, v_unit_id)
+	RETURNING id INTO v_recipe_id;
+
+	-- Update the supply with the new recipe ID
+	UPDATE storage.supplies SET recipe_id = v_recipe_id WHERE id = v_supply_id;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE PROCEDURE manufacturing.create_supply_and_link_recipe(
+	p_supply_name TEXT,
+	p_category TEXT,
+	p_result_amount NUMERIC,
+	p_result_unit TEXT,
+	p_latest_cost NUMERIC DEFAULT NULL
+) AS
+$$
+DECLARE
+	v_supply_id INT;
+	v_recipe_id INT;
+	v_unit_id INT;
+BEGIN
+	-- Attempt to create the supply
+	BEGIN
+		CALL storage.create_supply(p_supply_name, p_category, p_result_unit, p_latest_cost);
+	EXCEPTION WHEN OTHERS THEN
+		RAISE NOTICE 'Failed to create supply: %', SQLERRM;
+		RETURN;
+	END;
+
+	-- Attempt to link the recipe to the supply
+	BEGIN
+		CALL manufacturing.link_recipe_to_supply(p_supply_name, p_result_amount, p_result_unit);
+	EXCEPTION WHEN OTHERS THEN
+		RAISE NOTICE 'Failed to link recipe to supply: %', SQLERRM;
+		RETURN;
+	END;
+END;
+$$ LANGUAGE plpgsql;
