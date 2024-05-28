@@ -1,5 +1,4 @@
 -- warehouses
-
 INSERT INTO storage.warehouses (id, "name", description)
 VALUES
 	(0,'out','externo al negocio'),
@@ -12,15 +11,14 @@ VALUES
 	('básicos'),
 	('carnes'),
 	('especería'),
+	('frutas'),
+	('lácteos'),
 	('licores'),
+	('limpieza');
 	('panaderia'),
 	('paqueteria'),
 	('regional'),
 	('vegetales'),
-	('lácteos'),
-	('frutas'),
-	('limpieza');
-
 
 -- measure units
 INSERT INTO storage.measure_units (name, symbol)
@@ -32,8 +30,8 @@ VALUES
 	('ciento', 'cien'),
 	('millar', 'mil'),
 	-- weight units
-	('kilogramo', 'kg'),
 	('gramo', 'g'),
+	('kilogramo', 'kg'),
 	('miligramo', 'mg'),
 	-- length units
 	('metro', 'm'),
@@ -46,30 +44,30 @@ VALUES
 	-- volume units
 	('sol', 'pen'),
 	('dólar', 'usd');
-	
+
 -- measure equivalences
-INSERT INTO storage.measure_equivalences (unit_i, unit_o, quantity)
+INSERT INTO storage.measure_equivalences (unit_i, unit_o, quantity, moment_start)
 VALUES
-	((SELECT id FROM storage.measure_units WHERE symbol = 'dec'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 10),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'unid'), (SELECT id FROM storage.measure_units WHERE symbol = 'dec'), 0.1),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'doc'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 12),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'unid'), (SELECT id FROM storage.measure_units WHERE symbol = 'doc'), 1/12),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'cien'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 100),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'unid'), (SELECT id FROM storage.measure_units WHERE symbol = 'cien'), 0.01),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'mil'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 1000),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'unid'), (SELECT id FROM storage.measure_units WHERE symbol = 'mil'), 0.001),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'kg'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 1000),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'g'), (SELECT id FROM storage.measure_units WHERE symbol = 'kg'), 0.001),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'mg'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 0.001),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'g'), (SELECT id FROM storage.measure_units WHERE symbol = 'mg'), 1000),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'cm'), (SELECT id FROM storage.measure_units WHERE symbol = 'm'), 0.01),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'm'), (SELECT id FROM storage.measure_units WHERE symbol = 'cm'), 100),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'mm'), (SELECT id FROM storage.measure_units WHERE symbol = 'cm'), 0.001),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'cm'), (SELECT id FROM storage.measure_units WHERE symbol = 'mm'), 1000),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'oz'), (SELECT id FROM storage.measure_units WHERE symbol = 'l'), 0.0295735),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'l'), (SELECT id FROM storage.measure_units WHERE symbol = 'oz'), 33.814),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'ml'), (SELECT id FROM storage.measure_units WHERE symbol = 'l'), 0.001),
-	((SELECT id FROM storage.measure_units WHERE symbol = 'l'), (SELECT id FROM storage.measure_units WHERE symbol = 'ml'), 1000);
+	((SELECT id FROM storage.measure_units WHERE symbol = 'dec'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 10, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'unid'), (SELECT id FROM storage.measure_units WHERE symbol = 'dec'), 0.1, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'doc'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 12, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'unid'), (SELECT id FROM storage.measure_units WHERE symbol = 'doc'), 1/12, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'cien'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 100, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'unid'), (SELECT id FROM storage.measure_units WHERE symbol = 'cien'), 0.01, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'mil'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 1000, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'unid'), (SELECT id FROM storage.measure_units WHERE symbol = 'mil'), 0.001, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'kg'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 1000, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'g'), (SELECT id FROM storage.measure_units WHERE symbol = 'kg'), 0.001, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'mg'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 0.001, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'g'), (SELECT id FROM storage.measure_units WHERE symbol = 'mg'), 1000, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'cm'), (SELECT id FROM storage.measure_units WHERE symbol = 'm'), 0.01, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'm'), (SELECT id FROM storage.measure_units WHERE symbol = 'cm'), 100, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'mm'), (SELECT id FROM storage.measure_units WHERE symbol = 'cm'), 0.001, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'cm'), (SELECT id FROM storage.measure_units WHERE symbol = 'mm'), 1000, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'oz'), (SELECT id FROM storage.measure_units WHERE symbol = 'l'), 0.0295735, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'l'), (SELECT id FROM storage.measure_units WHERE symbol = 'oz'), 33.814, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'ml'), (SELECT id FROM storage.measure_units WHERE symbol = 'l'), 0.001, 0),
+	((SELECT id FROM storage.measure_units WHERE symbol = 'l'), (SELECT id FROM storage.measure_units WHERE symbol = 'ml'), 1000, 0);
 
 -- wares
 INSERT INTO storage.wares (name, category_id, basic_unit_id, latest_price)
@@ -77,7 +75,7 @@ VALUES
 	('aceite vegetal', (SELECT id FROM storage.ware_categories WHERE name = 'abarrotes'), (SELECT id FROM storage.measure_units WHERE symbol = 'l'), 0.01),
 	('agua hervida', (SELECT id FROM storage.ware_categories WHERE name = 'básicos'), (SELECT id FROM storage.measure_units WHERE symbol = 'oz'), 0.50),
 	('aji', (SELECT id FROM storage.ware_categories WHERE name = 'vegetales'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 15.00),
-	('aji seco MOLIDO', (SELECT id FROM storage.ware_categories WHERE name = 'especería'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 40.00),
+	('aji seco molido	', (SELECT id FROM storage.ware_categories WHERE name = 'especería'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 40.00),
 	('ajo', (SELECT id FROM storage.ware_categories WHERE name = 'vegetales'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 3.00),
 	('anisado', (SELECT id FROM storage.ware_categories WHERE name = 'licores'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 40.00),
 	('arroz', (SELECT id FROM storage.ware_categories WHERE name = 'abarrotes'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 22.00),
@@ -98,7 +96,7 @@ VALUES
 	('canela china', (SELECT id FROM storage.ware_categories WHERE name = 'especería'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 1.00),
 	('nuez moscada', (SELECT id FROM storage.ware_categories WHERE name = 'especería'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 1.00),
 	('kion', (SELECT id FROM storage.ware_categories WHERE name = 'vegetales'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 0.02),
-	('leche sin LACTOSA', (SELECT id FROM storage.ware_categories WHERE name = 'abarrotes'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 24.00),
+	('leche sin lactosa', (SELECT id FROM storage.ware_categories WHERE name = 'abarrotes'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 24.00),
 	('lechuga', (SELECT id FROM storage.ware_categories WHERE name = 'vegetales'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 4.00),
 	('mantequilla', (SELECT id FROM storage.ware_categories WHERE name = 'abarrotes'), (SELECT id FROM storage.measure_units WHERE symbol = 'kg'), 20.00),
 	('maracuya', (SELECT id FROM storage.ware_categories WHERE name = 'vegetales'), (SELECT id FROM storage.measure_units WHERE symbol = 'g'), 4.00),
@@ -123,22 +121,17 @@ VALUES
 	('vaso 8oz', (SELECT id FROM storage.ware_categories WHERE name = 'paqueteria'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 13.00),
 	('vinagre', (SELECT id FROM storage.ware_categories WHERE name = 'abarrotes'), (SELECT id FROM storage.measure_units WHERE symbol = 'ml'), 4.00),
 	('wiski', (SELECT id FROM storage.ware_categories WHERE name = 'licores'), (SELECT id FROM storage.measure_units WHERE symbol = 'unid'), 38.00);
-	
+
+-- Insertar ingredientes para las recetas
+INSERT INTO storage.wares (name, description, category_id, basic_unit_id, latest_price)
+VALUES 
+	('tomate', 'tomate fresco', 1, 1, 1.50),
+	('salsa de tomate', 'salsa de tomate lista para usar', 2, 3, 2.00),
+	('masa de pizza', 'masa de pizza lista para hornear', 3, 1, 3.00),
+	('queso mozzarella', 'queso mozzarella rallado', 1, 1, 2.50),
+	('orégano', 'orégano seco', 2, 2, 0.75);
 
 -- inventory
 INSERT INTO storage.warehouse_x_ware (id, warehouse_id, ware_id, quantity)
 VALUES
 	(1, 1, 1, 10);
-
-
-
--- test
-SELECT
-	w.name AS producto,
-	wh.name AS almacén,
-	w.latest_price AS precio
-FROM storage.warehouse_x_ware whxw
-JOIN storage.wares w ON whxw.ware_id = w.id
-JOIN storage.warehouses wh ON whxw.warehouse_id = w.id
-WHERE whxw.id = 1
-AND wh.id != 0;
