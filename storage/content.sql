@@ -4,22 +4,6 @@ VALUES
 	(0,'out','externo al negocio'),
 	(1,'almacen','almacen unico');
 
--- supply categories
-INSERT INTO storage.supply_categories (name) 
-VALUES 
-	('abarrotes'),
-	('básicos'),
-	('carnes'),
-	('especería'),
-	('frutas'),
-	('lácteos'),
-	('licores'),
-	('limpieza'),
-	('panaderia'),
-	('paqueteria'),
-	('regional'),
-	('vegetales');
-
 -- measure units
 INSERT INTO storage.measure_units (name, symbol)
 VALUES
@@ -69,17 +53,33 @@ VALUES
 	((SELECT id FROM storage.measure_units WHERE symbol = 'ml'), (SELECT id FROM storage.measure_units WHERE symbol = 'l'), 0.001, 0),
 	((SELECT id FROM storage.measure_units WHERE symbol = 'oz'), (SELECT id FROM storage.measure_units WHERE symbol = 'l'), 0.0295735, 0);
 
+-- supply categories
+INSERT INTO storage.supply_categories (name) 
+VALUES 
+	('abarrotes'),
+	('básicos'),
+	('carnes'),
+	('especería'),
+	('frutas'),
+	('lácteos'),
+	('bebidas'),
+	('limpieza'),
+	('panaderia'),
+	('paqueteria'),
+	('regional'),
+	('vegetales');
+
 -- supplies
 -- Llamadas al procedimiento para insertar suministros
 CALL storage.create_supply('aceite vegetal', 'abarrotes', 'l', 0.01);
-CALL storage.create_supply('agua hervida', 'básicos', 'oz', 0.50);
+CALL storage.create_supply('agua', 'básicos', 'oz', 0.50);
 CALL storage.create_supply('aji seco molido', 'especería', 'g', 40.00);
 CALL storage.create_supply('aji', 'vegetales', 'g', 15.00);
 CALL storage.create_supply('ajinomoto', 'abarrotes', 'g', 1.00);
 CALL storage.create_supply('ajo', 'vegetales', 'g', 3.00);
-CALL storage.create_supply('anisado', 'licores', 'unid', 40.00);
+CALL storage.create_supply('anisado', 'bebidas', 'unid', 40.00);
 CALL storage.create_supply('arroz', 'abarrotes', 'g', 22.00);
-CALL storage.create_supply('azucar', 'abarrotes', 'kg', 22.00);
+CALL storage.create_supply('azúcar', 'abarrotes', 'kg', 22.00);
 CALL storage.create_supply('bolsa', 'paqueteria', 'unid', 5.00);
 CALL storage.create_supply('cafe', 'abarrotes', 'kg', 38.00);
 CALL storage.create_supply('canela china', 'especería', 'g', 1.00);
@@ -87,7 +87,7 @@ CALL storage.create_supply('carne molida', 'carnes', 'g', 26.00);
 CALL storage.create_supply('cebolla china', 'vegetales', 'pen', 1.00);
 CALL storage.create_supply('cebolla', 'vegetales', 'kg', 5.00);
 CALL storage.create_supply('cecina', 'carnes', 'kg', 40.00);
-CALL storage.create_supply('cerveza', 'licores', 'unid', 30.00);
+CALL storage.create_supply('cerveza', 'bebidas', 'unid', 30.00);
 CALL storage.create_supply('chorizo', 'carnes', 'unid', 12.00);
 CALL storage.create_supply('cocona', 'regional', 'unid', 1.00);
 CALL storage.create_supply('culantro', 'vegetales', 'g', 0.02);
@@ -113,13 +113,13 @@ CALL storage.create_supply('platano amarillo', 'regional', 'unid', 1.20);
 CALL storage.create_supply('platano verde', 'regional', 'unid', 1.20);
 CALL storage.create_supply('pollo', 'carnes', 'kg', 27.00);
 CALL storage.create_supply('repollo', 'vegetales', 'unid', 4.00);
-CALL storage.create_supply('ron', 'licores', 'unid', 28.00);
+CALL storage.create_supply('ron', 'bebidas', 'unid', 28.00);
 CALL storage.create_supply('sal', 'abarrotes', 'g', 3.00);
 CALL storage.create_supply('servilleta', 'paqueteria', 'unid', 15.00);
 CALL storage.create_supply('vaso 12oz', 'paqueteria', 'unid', 14.00);
 CALL storage.create_supply('vaso 8oz', 'paqueteria', 'unid', 13.00);
 CALL storage.create_supply('vinagre', 'abarrotes', 'ml', 4.00);
-CALL storage.create_supply('wiski', 'licores', 'unid', 38.00);
+CALL storage.create_supply('wiski', 'bebidas', 'unid', 38.00);
 
 -- inventory
 INSERT INTO storage.warehouse_x_supply (id, warehouse_id, supply_id, quantity)
