@@ -1,9 +1,15 @@
 \c cholitochill;
-select
-  *
-from
-  storage.supplies
-order
-  by name;
+-- select
+--   *
+-- from
+--   storage.supplies
+-- order
+--   by name;
 
--- SELECT * FROM manufacturing.get_required_ingredients('Pizza');
+SELECT name AS product_name, recipe_id
+FROM storage.supplies
+WHERE recipe_id IS NOT NULL;
+
+SELECT name AS product_name, recipe_id
+FROM storage.supplies
+WHERE recipe_id IS NULL;

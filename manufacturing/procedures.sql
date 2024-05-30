@@ -26,6 +26,9 @@ BEGIN
 	VALUES (v_supply_id, p_result_amount, v_unit_id)
 	RETURNING id INTO v_recipe_id;
 
+	-- Log the created recipe ID
+	RAISE NOTICE 'Created recipe ID: %', v_recipe_id;
+
 	-- Update the supply with the new recipe ID
 	UPDATE storage.supplies SET recipe_id = v_recipe_id WHERE id = v_supply_id;
 END;
@@ -75,15 +78,15 @@ DECLARE
 	v_unit_id INT;
 BEGIN
 	-- Check if the recipe exists
-	SELECT id INTO v_recipe_id FROM storage.supplies WHERE name = p_recipe_name;
+	SELECT recipe_id INTO v_recipe_id FROM storage.supplies WHERE name = p_recipe_name;
 	IF NOT FOUND THEN
-		RAISE EXCEPTION 'recipe % not found.', p_recipe_name;
+		RAISE EXCEPTION 'Recipe % not found.', p_recipe_name;
 	END IF;
 
 	-- Check if the supply exists
 	SELECT id INTO v_supply_id FROM storage.supplies WHERE name = p_supply_name;
 	IF NOT FOUND THEN
-		RAISE EXCEPTION 'supply % not found.', p_supply_name;
+		RAISE EXCEPTION 'Supply % not found.', p_supply_name;
 	END IF;
 
 	-- Check if the unit exists
