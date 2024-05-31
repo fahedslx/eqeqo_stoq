@@ -100,3 +100,45 @@ BEGIN
 	VALUES (v_recipe_id, v_supply_id, p_quantity, v_unit_id);
 END;
 $$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION manufacturing.calculate_ingredients_quantity_for_recipe(
+	p_recipe_id INTEGER,
+	p_quantity NUMERIC
+) RETURNS TABLE(supply_name TEXT, total_quantity NUMERIC) AS
+$$
+DECLARE
+	v_supply_id INT;
+	v_supply_name TEXT;
+	v_total_quantity NUMERIC;
+BEGIN
+	RETURN QUERY
+	WITH RECURSIVE ingredient_tree AS (
+		SELECT
+			ri.supply_id,
+			s.name::TEXT AS ingredient_supply_name,
+			ri.quantity * p_quantity / r.result_amount AS ingredient_total_quantity,
+			s.recipe_id
+		FROM
+			manufacturing.recipes r
+			JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
+			JOIN storage.supplies s ON ri.supply_id = s.id
+		WHERE r.id = p_recipe_id
+		UNION ALL
+		SELECT
+			ri.supply_id,
+			s.name::TEXT AS ingredient_supply_name,
+			ri.quantity * it.ingredient_total_quantity / r.result_amount AS ingredient_total_quantity,
+			s.recipe_id
+		FROM
+			ingredient_tree it
+			JOIN manufacturing.recipes r ON it.recipe_id = r.id
+			JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
+			JOIN storage.supplies s ON ri.supply_id = s.id
+		WHERE it.recipe_id IS NOT NULL
+	)
+	SELECT ingredient_supply_name AS supply_name, SUM(ingredient_total_quantity) AS total_quantity
+	FROM ingredient_tree
+	WHERE recipe_id IS NULL
+	GROUP BY ingredient_supply_name;
+END;
+$$ LANGUAGE plpgsql;
