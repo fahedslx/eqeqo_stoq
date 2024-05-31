@@ -10,7 +10,7 @@
 \c cholitochill;
 
 -- select all products from a recipe
-SELECT * FROM manufacturing.calculate_ingredients(
+SELECT * FROM manufacturing.calculate_ingredients_quantity_for_recipe(
 	(SELECT recipe_id FROM storage.supplies WHERE name = 'Jarabe de azúcar'),
 	1000
 );
