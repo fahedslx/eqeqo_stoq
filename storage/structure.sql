@@ -2,8 +2,8 @@ CREATE SCHEMA IF NOT EXISTS storage;
 
 CREATE TABLE storage.measure_units (
 	id SERIAL PRIMARY KEY,
-	symbol VARCHAR(10) NOT NULL,
-	name VARCHAR(100) NOT NULL,
+	symbol TEXT NOT NULL,
+	name TEXT NOT NULL,
 	constraint symbol_unique UNIQUE (symbol)
 );
 
@@ -21,7 +21,7 @@ ALTER COLUMN moment_start SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
 CREATE TABLE storage.supply_categories (
 	id SERIAL PRIMARY KEY,
-	name VARCHAR(100) NOT NULL,
+	name TEXT NOT NULL,
 	created_at NUMERIC NOT NULL,
 	status BOOLEAN NOT NULL DEFAULT TRUE,
 	constraint supply_categories_name_unique UNIQUE (name)
@@ -31,7 +31,7 @@ ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
 CREATE TABLE storage.supplies (
 	id SERIAL PRIMARY KEY,
-	name VARCHAR(100) NOT NULL,
+	name TEXT NOT NULL,
 	category_id INTEGER REFERENCES storage.supply_categories(id) NOT NULL,
 	basic_unit_id INTEGER REFERENCES storage.measure_units(id) NOT NULL,
 	latest_cost NUMERIC(10, 2) default NULL,
@@ -45,7 +45,7 @@ ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
 CREATE TABLE storage.warehouses (
 	id SERIAL PRIMARY KEY,
-	name VARCHAR(100) NOT NULL,
+	name TEXT NOT NULL,
 	description TEXT NOT NULL DEFAULT '',
 	created_at NUMERIC NOT NULL,
 	status BOOLEAN NOT NULL DEFAULT TRUE,

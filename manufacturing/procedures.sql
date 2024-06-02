@@ -102,43 +102,80 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE OR REPLACE FUNCTION manufacturing.calculate_ingredients_quantity_for_recipe(
-	p_recipe_id INTEGER,
-	p_quantity NUMERIC
-) RETURNS TABLE(supply_name TEXT, total_quantity NUMERIC) AS
-$$
+  p_recipe_name TEXT,
+  p_quantity NUMERIC,
+  p_unit TEXT DEFAULT NULL
+)
+RETURNS TABLE (
+  supply_name TEXT,
+  total_quantity NUMERIC,
+  unit TEXT
+) AS $$
 DECLARE
-	v_supply_id INT;
-	v_supply_name TEXT;
-	v_total_quantity NUMERIC;
+  v_recipe_id INTEGER;
+  v_default_unit TEXT;
+  v_quantity_converted NUMERIC;
 BEGIN
-	RETURN QUERY
-	WITH RECURSIVE ingredient_tree AS (
-		SELECT
-			ri.supply_id,
-			s.name::TEXT AS ingredient_supply_name,
-			ri.quantity * p_quantity / r.result_amount AS ingredient_total_quantity,
-			s.recipe_id
-		FROM
-			manufacturing.recipes r
-			JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
-			JOIN storage.supplies s ON ri.supply_id = s.id
-		WHERE r.id = p_recipe_id
-		UNION ALL
-		SELECT
-			ri.supply_id,
-			s.name::TEXT AS ingredient_supply_name,
-			ri.quantity * it.ingredient_total_quantity / r.result_amount AS ingredient_total_quantity,
-			s.recipe_id
-		FROM
-			ingredient_tree it
-			JOIN manufacturing.recipes r ON it.recipe_id = r.id
-			JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
-			JOIN storage.supplies s ON ri.supply_id = s.id
-		WHERE it.recipe_id IS NOT NULL
-	)
-	SELECT ingredient_supply_name AS supply_name, SUM(ingredient_total_quantity) AS total_quantity
-	FROM ingredient_tree
-	WHERE recipe_id IS NULL
-	GROUP BY ingredient_supply_name;
+  -- Buscar el ID del supply basado en el nombre de la receta
+  SELECT id INTO v_recipe_id FROM manufacturing.recipes WHERE result_supply_id = (
+    SELECT id FROM storage.supplies WHERE name = p_recipe_name
+  );
+  
+  IF v_recipe_id IS NULL THEN
+    RAISE EXCEPTION 'Recipe with name % does not exist', p_recipe_name;
+  END IF;
+
+  -- Determinar la unidad predeterminada si no se proporciona
+  IF p_unit IS NULL THEN
+    SELECT mu.symbol INTO v_default_unit
+    FROM manufacturing.recipes r
+    JOIN storage.measure_units mu ON r.unit_id = mu.id
+    WHERE r.id = v_recipe_id;
+    v_quantity_converted := p_quantity;
+  ELSE
+    v_default_unit := p_unit;
+    -- Aquí debería ir la lógica de conversión de unidades, si es necesaria
+    v_quantity_converted := p_quantity;
+  END IF;
+
+  RETURN QUERY
+  WITH RECURSIVE ingredient_tree AS (
+    SELECT
+      ri.supply_id,
+      s.name AS ingredient_supply_name,
+      ROUND(ri.quantity * v_quantity_converted / r.result_amount, 2) AS ingredient_total_quantity,
+      mu.symbol AS ingredient_unit,
+      s.recipe_id
+    FROM
+      manufacturing.recipes r
+      JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
+      JOIN storage.supplies s ON ri.supply_id = s.id
+      JOIN storage.measure_units mu ON ri.unit_id = mu.id
+    WHERE r.id = v_recipe_id
+    UNION ALL
+    SELECT
+      ri.supply_id,
+      s.name AS ingredient_supply_name,
+      ROUND(ri.quantity * it.ingredient_total_quantity / r.result_amount, 2) AS ingredient_total_quantity,
+      mu.symbol AS ingredient_unit,
+      s.recipe_id
+    FROM
+      ingredient_tree it
+      JOIN manufacturing.recipes r ON it.recipe_id = r.id
+      JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
+      JOIN storage.supplies s ON ri.supply_id = s.id
+      JOIN storage.measure_units mu ON ri.unit_id = mu.id
+    WHERE it.recipe_id IS NOT NULL
+  )
+  SELECT
+    ingredient_supply_name AS supply_name,
+    SUM(ingredient_total_quantity) AS total_quantity,
+    ingredient_unit AS unit
+  FROM
+    ingredient_tree
+  WHERE
+    recipe_id IS NULL
+  GROUP BY
+    ingredient_supply_name, ingredient_unit;
 END;
 $$ LANGUAGE plpgsql;

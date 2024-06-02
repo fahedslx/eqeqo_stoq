@@ -58,7 +58,7 @@ INSERT INTO storage.supply_categories (name)
 VALUES 
 	('abarrotes'),
 	('básicos'),
-	('carnes'),
+	('cárnicos'),
 	('especería'),
 	('frutas'),
 	('lácteos'),
@@ -67,11 +67,13 @@ VALUES
 	('panaderia'),
 	('paqueteria'),
 	('regional'),
-	('vegetales');
+	('vegetales'),
+	('preparaciones');
 
 -- supplies
 -- Llamadas al procedimiento para insertar suministros
 CALL storage.create_supply('aceite vegetal', 'abarrotes', 'l', 0.01);
+CALL storage.create_supply('aceite de ajonjolí', 'abarrotes', 'l', 0.01);
 CALL storage.create_supply('agua', 'básicos', 'oz', 0.50);
 CALL storage.create_supply('aji seco molido', 'especería', 'g', 40.00);
 CALL storage.create_supply('aji', 'vegetales', 'g', 15.00);
@@ -79,23 +81,25 @@ CALL storage.create_supply('ajinomoto', 'abarrotes', 'g', 1.00);
 CALL storage.create_supply('ajo', 'vegetales', 'g', 3.00);
 CALL storage.create_supply('anisado', 'bebidas', 'unid', 40.00);
 CALL storage.create_supply('arroz', 'abarrotes', 'g', 22.00);
-CALL storage.create_supply('azúcar', 'abarrotes', 'kg', 22.00);
+CALL storage.create_supply('azúcar blanco', 'abarrotes', 'kg', 22.00);
+CALL storage.create_supply('azúcar rubio', 'abarrotes', 'kg', 22.00);
 CALL storage.create_supply('bolsa', 'paqueteria', 'unid', 5.00);
 CALL storage.create_supply('cafe', 'abarrotes', 'kg', 38.00);
 CALL storage.create_supply('canela china', 'especería', 'g', 1.00);
-CALL storage.create_supply('carne molida', 'carnes', 'g', 26.00);
+CALL storage.create_supply('carne molida', 'cárnicos', 'g', 26.00);
 CALL storage.create_supply('cebolla china', 'vegetales', 'pen', 1.00);
-CALL storage.create_supply('cebolla', 'vegetales', 'kg', 5.00);
-CALL storage.create_supply('cecina', 'carnes', 'kg', 40.00);
+CALL storage.create_supply('cebolla blanca', 'vegetales', 'kg', 5.00);
+CALL storage.create_supply('cebolla morada', 'vegetales', 'kg', 5.00);
+CALL storage.create_supply('cecina', 'cárnicos', 'kg', 40.00);
 CALL storage.create_supply('cerveza', 'bebidas', 'unid', 30.00);
-CALL storage.create_supply('chorizo', 'carnes', 'unid', 12.00);
+CALL storage.create_supply('chorizo', 'cárnicos', 'unid', 12.00);
 CALL storage.create_supply('cocona', 'regional', 'unid', 1.00);
 CALL storage.create_supply('culantro', 'vegetales', 'g', 0.02);
-CALL storage.create_supply('huevo', 'carnes', 'kg', 9.50);
+CALL storage.create_supply('huevo', 'cárnicos', 'kg', 9.50);
 CALL storage.create_supply('ketchup', 'abarrotes', 'kg', 8.50);
 CALL storage.create_supply('kion', 'vegetales', 'g', 0.02);
 CALL storage.create_supply('leche sin lactosa', 'abarrotes', 'g', 24.00);
-CALL storage.create_supply('lechuga', 'vegetales', 'unid', 4.00);
+CALL storage.create_supply('lechuga orgánica', 'vegetales', 'unid', 4.00);
 CALL storage.create_supply('mantequilla', 'abarrotes', 'kg', 20.00);
 CALL storage.create_supply('maracuya', 'vegetales', 'g', 4.00);
 CALL storage.create_supply('mayonesa', 'abarrotes', 'kg', 8.50);
@@ -108,17 +112,19 @@ CALL storage.create_supply('papa amarilla', 'vegetales', 'kg', 6.00);
 CALL storage.create_supply('papel', 'paqueteria', 'unid', 5.00);
 CALL storage.create_supply('papitas al HILO', 'abarrotes', 'g', 9.00);
 CALL storage.create_supply('perejil', 'vegetales', 'g', 1.00);
-CALL storage.create_supply('pimienta', 'especería', 'kg', 50.00);
+CALL storage.create_supply('pimienta negra', 'especería', 'kg', 50.00);
 CALL storage.create_supply('platano amarillo', 'regional', 'unid', 1.20);
 CALL storage.create_supply('platano verde', 'regional', 'unid', 1.20);
-CALL storage.create_supply('pollo', 'carnes', 'kg', 27.00);
+CALL storage.create_supply('pollo', 'cárnicos', 'kg', 27.00);
+CALL storage.create_supply('queso dambo', 'cárnicos', 'kg', 27.00);
 CALL storage.create_supply('repollo', 'vegetales', 'unid', 4.00);
 CALL storage.create_supply('ron', 'bebidas', 'unid', 28.00);
 CALL storage.create_supply('sal', 'abarrotes', 'g', 3.00);
+CALL storage.create_supply('sillao', 'abarrotes', 'g', 3.00);
 CALL storage.create_supply('servilleta', 'paqueteria', 'unid', 15.00);
 CALL storage.create_supply('vaso 12oz', 'paqueteria', 'unid', 14.00);
 CALL storage.create_supply('vaso 8oz', 'paqueteria', 'unid', 13.00);
-CALL storage.create_supply('vinagre', 'abarrotes', 'ml', 4.00);
+CALL storage.create_supply('vinagre blanco', 'abarrotes', 'ml', 4.00);
 CALL storage.create_supply('wiski', 'bebidas', 'unid', 38.00);
 
 -- inventory

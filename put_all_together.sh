@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # Crear un nuevo archivo SQL para consolidar el contenido
-consolidado="consolidado.sql"
+all="all.sql"
 
-# Asegurarse de que el archivo consolidado esté vacío
-> "$consolidado"
+# Asegurarse de que el archivo all esté vacío
+> "$all"
 
 # Lista de directorios
 directorios=("general" "storage" "manufacturing" "transactions")
@@ -18,8 +18,8 @@ for dir in "${directorios[@]}"; do
 		archivo="./$dir/$tipo"
 		# Verificar si el archivo existe antes de intentar incluirlo
 		if [[ -f "$archivo" ]]; then
-			echo "-- Contenido de $archivo" >> "$consolidado"
-			cat "$archivo" >> "$consolidado"
+			echo "-- Contenido de $archivo" >> "$all"
+			cat "$archivo" >> "$all"
 		fi
 	done
 done
@@ -27,9 +27,9 @@ done
 # Opcional: Incluir el archivo de prueba si existe
 archivo_prueba="./test.sql"
 if [[ -f "$archivo_prueba" ]]; then
-	echo "-- Contenido de $archivo_prueba (opcional)" >> "$consolidado"
-	cat "$archivo_prueba" >> "$consolidado"
+	echo "-- Contenido de $archivo_prueba (opcional)" >> "$all"
+	cat "$archivo_prueba" >> "$all"
 fi
 
-# El archivo consolidado.sql ahora contiene todo el contenido de los archivos incluidos
-echo "El contenido se ha consolidado en $consolidado"
+# El archivo all.sql ahora contiene todo el contenido de los archivos incluidos
+echo "El contenido se ha all en $all"

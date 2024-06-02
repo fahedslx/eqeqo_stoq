@@ -5,12 +5,17 @@
 -- FROM manufacturing.recipes_ingredients ri
 -- JOIN manufacturing.recipes r ON ri.recipe_id = r.id
 -- JOIN storage.supplies s ON r.result_supply_id = s.id
--- WHERE s.name = 'Jarabe de azúcar';
+-- WHERE s.name = 'jarabe de azúcar';
 
 \c cholitochill;
 
--- select all products from a recipe
+-- select all products for cebolla caramelizada
 SELECT * FROM manufacturing.calculate_ingredients_quantity_for_recipe(
-	(SELECT recipe_id FROM storage.supplies WHERE name = 'Jarabe de azúcar'),
-	1000
+	'cebolla caramelizada', 1000, 'g'
+);
+
+-- select all products for hamburguesa
+-- USING 'cebolla caramelizada', 10, 'g'
+SELECT * FROM manufacturing.calculate_ingredients_quantity_for_recipe(
+	'hamburguesa', 1, 'unid'
 );
