@@ -1,24 +1,5 @@
 CREATE SCHEMA IF NOT EXISTS storage;
 
-CREATE TABLE storage.measure_units (
-	id SERIAL PRIMARY KEY,
-	symbol TEXT NOT NULL,
-	name TEXT NOT NULL,
-	constraint symbol_unique UNIQUE (symbol)
-);
-
-CREATE TABLE storage.measure_equivalences (
-	id SERIAL PRIMARY KEY,
-	unit_i INTEGER REFERENCES storage.measure_units(id) NOT NULL,
-	unit_o INTEGER REFERENCES storage.measure_units(id) NOT NULL,
-	quantity NUMERIC(10, 2) NOT NULL,
-	moment_start NUMERIC NOT NULL,
-	moment_end NUMERIC NOT NULL DEFAULT 0,
-	constraint unit_i_unit_o_unique UNIQUE (unit_i, unit_o)
-);
-ALTER TABLE storage.measure_equivalences
-ALTER COLUMN moment_start SET DEFAULT EXTRACT(EPOCH FROM NOW());
-
 CREATE TABLE storage.supply_categories (
 	id SERIAL PRIMARY KEY,
 	name TEXT NOT NULL,
@@ -33,8 +14,7 @@ CREATE TABLE storage.supplies (
 	id SERIAL PRIMARY KEY,
 	name TEXT NOT NULL,
 	category_id INTEGER REFERENCES storage.supply_categories(id) NOT NULL,
-	basic_unit_id INTEGER REFERENCES storage.measure_units(id) NOT NULL,
-	latest_cost NUMERIC(10, 2) default NULL,
+	basic_unit_id INTEGER REFERENCES general.measure_units(id) NOT NULL,
 	recipe_id INTEGER DEFAULT NULL,
 	created_at NUMERIC NOT NULL,
 	status BOOLEAN NOT NULL DEFAULT TRUE,
@@ -42,6 +22,7 @@ CREATE TABLE storage.supplies (
 );
 ALTER TABLE storage.supplies
 ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
+-- Added constraint for recipe_id on manufacturing structure.sql
 
 CREATE TABLE storage.warehouses (
 	id SERIAL PRIMARY KEY,
@@ -54,14 +35,20 @@ CREATE TABLE storage.warehouses (
 ALTER TABLE storage.warehouses
 ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
+CREATE TABLE storage.transactions (
+	id SERIAL PRIMARY KEY,
+	warehouse_id INTEGER REFERENCES storage.warehouses(id) NOT NULL,
+	supply_id INTEGER REFERENCES storage.supplies(id) NOT NULL,
+	quantity INTEGER NOT NULL,
+	unit_id INTEGER REFERENCES general.measure_units(id) NOT NULL
+);
+
 CREATE TABLE storage.warehouse_x_supply (
 	id SERIAL PRIMARY KEY,
 	warehouse_id INTEGER REFERENCES storage.warehouses(id) NOT NULL,
 	supply_id INTEGER REFERENCES storage.supplies(id) NOT NULL,
 	quantity INTEGER NOT NULL DEFAULT 0,
-	created_at NUMERIC NOT NULL,
+	unit_id INTEGER REFERENCES general.measure_units(id) NOT NULL,
 	status BOOLEAN NOT NULL DEFAULT TRUE,
 	constraint warehouse_id_supply_id_unique UNIQUE (warehouse_id, supply_id)
 );
-ALTER TABLE storage.warehouse_x_supply
-ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());

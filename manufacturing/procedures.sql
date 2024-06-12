@@ -16,7 +16,7 @@ BEGIN
 	END IF;
 
 	-- Check if the unit exists
-	SELECT id INTO v_unit_id FROM storage.measure_units WHERE symbol = p_result_unit;
+	SELECT id INTO v_unit_id FROM general.measure_units WHERE symbol = p_result_unit;
 	IF NOT FOUND THEN
 		RAISE EXCEPTION 'Unit % not found.', p_result_unit;
 	END IF;
@@ -34,12 +34,13 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+
+
 CREATE OR REPLACE PROCEDURE manufacturing.create_supply_and_link_recipe(
 	p_supply_name TEXT,
 	p_category TEXT,
 	p_result_amount NUMERIC,
-	p_result_unit TEXT,
-	p_latest_cost NUMERIC DEFAULT NULL
+	p_result_unit TEXT
 ) AS
 $$
 DECLARE
@@ -49,7 +50,7 @@ DECLARE
 BEGIN
 	-- Attempt to create the supply
 	BEGIN
-		CALL storage.create_supply(p_supply_name, p_category, p_result_unit, p_latest_cost);
+		CALL storage.create_supply(p_supply_name, p_category, p_result_unit);
 	EXCEPTION WHEN OTHERS THEN
 		RAISE NOTICE 'Failed to create supply: %', SQLERRM;
 		RETURN;
@@ -64,6 +65,8 @@ BEGIN
 	END;
 END;
 $$ LANGUAGE plpgsql;
+
+
 
 CREATE OR REPLACE PROCEDURE manufacturing.add_supply_to_recipe(
 	p_recipe_name TEXT,
@@ -90,7 +93,7 @@ BEGIN
 	END IF;
 
 	-- Check if the unit exists
-	SELECT id INTO v_unit_id FROM storage.measure_units WHERE symbol = p_unit;
+	SELECT id INTO v_unit_id FROM general.measure_units WHERE symbol = p_unit;
 	IF NOT FOUND THEN
 		RAISE EXCEPTION 'Unit % not found.', p_unit;
 	END IF;
@@ -100,6 +103,8 @@ BEGIN
 	VALUES (v_recipe_id, v_supply_id, p_quantity, v_unit_id);
 END;
 $$ LANGUAGE plpgsql;
+
+
 
 CREATE OR REPLACE FUNCTION manufacturing.calculate_ingredients_quantity_for_recipe(
   p_recipe_name TEXT,
@@ -129,7 +134,7 @@ BEGIN
   IF p_unit IS NULL THEN
     SELECT mu.symbol INTO v_default_unit
     FROM manufacturing.recipes r
-    JOIN storage.measure_units mu ON r.unit_id = mu.id
+    JOIN general.measure_units mu ON r.unit_id = mu.id
     WHERE r.id = v_recipe_id;
     v_quantity_converted := p_quantity;
   ELSE
@@ -150,7 +155,7 @@ BEGIN
       manufacturing.recipes r
       JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
       JOIN storage.supplies s ON ri.supply_id = s.id
-      JOIN storage.measure_units mu ON ri.unit_id = mu.id
+      JOIN general.measure_units mu ON ri.unit_id = mu.id
     WHERE r.id = v_recipe_id
     UNION ALL
     SELECT
@@ -164,7 +169,7 @@ BEGIN
       JOIN manufacturing.recipes r ON it.recipe_id = r.id
       JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
       JOIN storage.supplies s ON ri.supply_id = s.id
-      JOIN storage.measure_units mu ON ri.unit_id = mu.id
+      JOIN general.measure_units mu ON ri.unit_id = mu.id
     WHERE it.recipe_id IS NOT NULL
   )
   SELECT

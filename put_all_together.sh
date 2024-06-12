@@ -1,35 +1,34 @@
 #!/bin/bash
 
-# Crear un nuevo archivo SQL para consolidar el contenido
+# Consolidate content into a single SQL file
 all="all.sql"
 
-# Asegurarse de que el archivo all esté vacío
+# Ensure the all file is empty
 > "$all"
 
-# Lista de directorios
-directorios=("general" "storage" "manufacturing" "transactions")
+# List of directories
+directories=("general" "storage" "manufacturing" "transactions")
 
-# Lista de tipos de archivos
-tipos=("structure.sql" "procedures.sql" "content.sql")
+# List of file types
+types=("structure.sql" "procedures.sql" "content.sql")
 
-# Bucle para recorrer cada directorio y tipo de archivo
-for dir in "${directorios[@]}"; do
-	for tipo in "${tipos[@]}"; do
-		archivo="./$dir/$tipo"
-		# Verificar si el archivo existe antes de intentar incluirlo
-		if [[ -f "$archivo" ]]; then
-			echo "-- Contenido de $archivo" >> "$all"
-			cat "$archivo" >> "$all"
+# Loop through each directory and file type
+for dir in "${directories[@]}"; do
+	for type in "${types[@]}"; do
+		file="./$dir/$type"
+		# Check if the file exists before including it
+		if [[ -f "$file" ]]; then
+			echo "-- Content of $file" >> "$all"
+			cat "$file" >> "$all"
 		fi
 	done
 done
 
-# Opcional: Incluir el archivo de prueba si existe
-archivo_prueba="./test.sql"
-if [[ -f "$archivo_prueba" ]]; then
-	echo "-- Contenido de $archivo_prueba (opcional)" >> "$all"
-	cat "$archivo_prueba" >> "$all"
+# Optionally include the test file if it exists
+test_file="./test.sql"
+if [[ -f "$test_file" ]]; then
+	echo "-- Content of $test_file (optional)" >> "$all"
+	cat "$test_file" >> "$all"
 fi
 
-# El archivo all.sql ahora contiene todo el contenido de los archivos incluidos
-echo "El contenido se ha all en $all"
+echo "Content has been consolidated into $all"

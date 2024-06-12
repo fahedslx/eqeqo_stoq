@@ -1,4 +1,4 @@
-\c cholitochill;
+\c devdb;
 
 -- select all products from a recipe
 -- SELECT ri.*
@@ -7,7 +7,7 @@
 -- JOIN storage.supplies s ON r.result_supply_id = s.id
 -- WHERE s.name = 'jarabe de azúcar';
 
-\c cholitochill;
+\c devdb;
 
 -- select all products for cebolla caramelizada
 SELECT * FROM manufacturing.calculate_ingredients_quantity_for_recipe(

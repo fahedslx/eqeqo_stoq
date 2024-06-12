@@ -1,9 +1,9 @@
-SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'cholitochill';
-SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'cholitochill';
-DROP DATABASE IF EXISTS cholitochill;
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'devdb';
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'devdb';
+DROP DATABASE IF EXISTS devdb;
 
-CREATE DATABASE cholitochill;
+CREATE DATABASE devdb;
 
-\c cholitochill;
+\c devdb;
 
 DROP SCHEMA public CASCADE;
