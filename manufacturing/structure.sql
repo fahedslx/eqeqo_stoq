@@ -1,5 +1,7 @@
 CREATE SCHEMA IF NOT EXISTS manufacturing;
 
+
+
 CREATE TABLE manufacturing.recipes (
 	id SERIAL PRIMARY KEY,
 	result_supply_id INTEGER REFERENCES storage.supplies(id) NOT NULL,
@@ -8,6 +10,8 @@ CREATE TABLE manufacturing.recipes (
 );
 ALTER TABLE storage.supplies
 ADD CONSTRAINT recipe_id_fkey FOREIGN KEY (recipe_id) REFERENCES manufacturing.recipes(id);
+
+
 
 CREATE TABLE manufacturing.recipes_ingredients (
 	id SERIAL PRIMARY KEY,

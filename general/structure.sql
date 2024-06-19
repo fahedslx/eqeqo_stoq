@@ -1,11 +1,14 @@
 CREATE SCHEMA general;
 
+
 CREATE TABLE general.measure_units (
 	id SERIAL PRIMARY KEY,
 	symbol TEXT NOT NULL,
 	name TEXT NOT NULL,
 	constraint symbol_unique UNIQUE (symbol)
 );
+
+
 
 CREATE TABLE general.measure_equivalences (
 	id SERIAL PRIMARY KEY,

@@ -29,6 +29,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 
+
 CREATE OR REPLACE PROCEDURE storage.update_supply(
 	p_name TEXT,
 	p_category TEXT,
@@ -64,12 +65,14 @@ END;
 $$ LANGUAGE plpgsql;
 
 
+
 CREATE OR REPLACE PROCEDURE storage.delete_supply(p_name TEXT) AS
 $$
 BEGIN
 	UPDATE storage.supplies SET status = FALSE WHERE name = p_name;
 END;
 $$ LANGUAGE plpgsql;
+
 
 
 CREATE OR REPLACE PROCEDURE storage.increment_supply (

@@ -1,5 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS storage;
 
+
 CREATE TABLE storage.supply_categories (
 	id SERIAL PRIMARY KEY,
 	name TEXT NOT NULL,
@@ -9,6 +10,8 @@ CREATE TABLE storage.supply_categories (
 );
 ALTER TABLE storage.supply_categories
 ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
+
+
 
 CREATE TABLE storage.supplies (
 	id SERIAL PRIMARY KEY,
@@ -24,6 +27,8 @@ ALTER TABLE storage.supplies
 ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
 -- Added constraint for recipe_id on manufacturing structure.sql
 
+
+
 CREATE TABLE storage.warehouses (
 	id SERIAL PRIMARY KEY,
 	name TEXT NOT NULL,
@@ -35,6 +40,8 @@ CREATE TABLE storage.warehouses (
 ALTER TABLE storage.warehouses
 ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
+
+
 CREATE TABLE storage.transactions (
 	id SERIAL PRIMARY KEY,
 	warehouse_id INTEGER REFERENCES storage.warehouses(id) NOT NULL,
@@ -42,6 +49,8 @@ CREATE TABLE storage.transactions (
 	quantity INTEGER NOT NULL,
 	unit_id INTEGER REFERENCES general.measure_units(id) NOT NULL
 );
+
+
 
 CREATE TABLE storage.warehouse_x_supply (
 	id SERIAL PRIMARY KEY,
