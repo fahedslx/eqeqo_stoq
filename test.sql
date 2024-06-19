@@ -11,7 +11,14 @@
 -- );
 
 -- increment supply quantity
-CALL storage.increment_supply('azucar blanco', 'almacen1', 10.0, 'kg');
+-- CALL storage.increment_supply('azucar blanco', 'almacen1', 10.0, 'kg');
 
-SELECT s.name, w.name, ws.quantity FROM storage.supplies s JOIN storage.warehouse_x_supply ws ON s.id = ws.supply_id JOIN storage.warehouses w ON ws.warehouse_id = w.id WHERE s.name = 'azucar blanco';
-SELECT * from storage.transactions;
+-- SELECT s.name, w.name, ws.quantity FROM storage.supplies s JOIN storage.warehouse_x_supply ws ON s.id = ws.supply_id JOIN storage.warehouses w ON ws.warehouse_id = w.id WHERE s.name = 'azucar blanco';
+-- SELECT * from storage.transactions;
+
+
+-- Insert money purchase
+SELECT * FROM money.purchases;
+
+-- use money.register_purchase
+CALL money.register_purchase('PEN'::TEXT, 1, 1, ARRAY[ROW(1, 1, 100, 10.0)]::money.purchase_details[]);
