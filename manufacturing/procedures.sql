@@ -121,7 +121,7 @@ DECLARE
   v_default_unit TEXT;
   v_quantity_converted NUMERIC;
 BEGIN
-  -- Buscar el ID del supply basado en el nombre de la receta
+  -- Verify that the recipe exists
   SELECT id INTO v_recipe_id FROM manufacturing.recipes WHERE result_supply_id = (
     SELECT id FROM storage.supplies WHERE name = p_recipe_name
   );
@@ -130,7 +130,7 @@ BEGIN
     RAISE EXCEPTION 'Recipe with name % does not exist', p_recipe_name;
   END IF;
 
-  -- Determinar la unidad predeterminada si no se proporciona
+  -- Verify that the unit exists
   IF p_unit IS NULL THEN
     SELECT mu.symbol INTO v_default_unit
     FROM manufacturing.recipes r
@@ -139,7 +139,7 @@ BEGIN
     v_quantity_converted := p_quantity;
   ELSE
     v_default_unit := p_unit;
-    -- Aqui deberia ir la logica de conversion de unidades, si es necesaria
+		-- TODO: Logic for unit conversion
     v_quantity_converted := p_quantity;
   END IF;
 
