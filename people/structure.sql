@@ -8,7 +8,6 @@ CREATE TYPE people.person_type AS ENUM ('N', 'J');
 CREATE TYPE people.role AS ENUM ('admin', 'user');
 
 
-
 CREATE TABLE IF NOT EXISTS people.people (
   id SERIAL PRIMARY KEY,
   name VARCHAR(255) NOT NULL,

@@ -1,7 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS money;
 
 
-
 CREATE TABLE IF NOT EXISTS money.currencies (
   id SERIAL PRIMARY KEY,
   name TEXT NOT NULL,
@@ -11,7 +10,6 @@ CREATE TABLE IF NOT EXISTS money.currencies (
 );
 
 
-
 CREATE TABLE IF NOT EXISTS money.exchange_rates (
   id SERIAL PRIMARY KEY,
   from_currency_id INTEGER REFERENCES money.currencies(id) NOT NULL,
@@ -19,7 +17,6 @@ CREATE TABLE IF NOT EXISTS money.exchange_rates (
   rate NUMERIC(10, 2) NOT NULL,
   constraint exchange_rates_unique UNIQUE (from_currency_id, to_currency_id)
 );
-
 
 
 CREATE TABLE money.purchases (
@@ -32,14 +29,12 @@ ALTER TABLE money.purchases
 ALTER COLUMN purchase_time SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
 
-
 CREATE TABLE money.purchase_details (
   id SERIAL PRIMARY KEY,
   purchase_id INTEGER REFERENCES money.purchases(id) NOT NULL,
   supply_id INTEGER REFERENCES storage.supplies(id) NOT NULL,
   unit_price NUMERIC(10, 2) NOT NULL
 );
-
 
 
 CREATE TABLE money.sales (
@@ -50,7 +45,6 @@ CREATE TABLE money.sales (
 );
 ALTER TABLE money.sales
 ALTER COLUMN sale_time SET DEFAULT EXTRACT(EPOCH FROM NOW());
-
 
 
 CREATE TABLE money.sales_details (

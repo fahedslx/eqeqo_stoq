@@ -9,7 +9,6 @@ CREATE TABLE general.measure_units (
 );
 
 
-
 CREATE TABLE general.measure_equivalences (
 	id SERIAL PRIMARY KEY,
 	unit_i INTEGER REFERENCES general.measure_units(id) NOT NULL,

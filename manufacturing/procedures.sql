@@ -35,7 +35,6 @@ END;
 $$ LANGUAGE plpgsql;
 
 
-
 CREATE OR REPLACE PROCEDURE manufacturing.create_supply_and_link_recipe(
 	p_supply_name TEXT,
 	p_category TEXT,
@@ -65,7 +64,6 @@ BEGIN
 	END;
 END;
 $$ LANGUAGE plpgsql;
-
 
 
 CREATE OR REPLACE PROCEDURE manufacturing.add_supply_to_recipe(
@@ -103,7 +101,6 @@ BEGIN
 	VALUES (v_recipe_id, v_supply_id, p_quantity, v_unit_id);
 END;
 $$ LANGUAGE plpgsql;
-
 
 
 CREATE OR REPLACE FUNCTION manufacturing.calculate_ingredients_quantity_for_recipe(

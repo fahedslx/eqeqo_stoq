@@ -12,7 +12,6 @@ ALTER TABLE storage.supply_categories
 ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
 
-
 CREATE TABLE storage.supplies (
 	id SERIAL PRIMARY KEY,
 	name TEXT NOT NULL,
@@ -28,7 +27,6 @@ ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
 -- Added constraint for recipe_id on manufacturing structure.sql
 
 
-
 CREATE TABLE storage.warehouses (
 	id SERIAL PRIMARY KEY,
 	name TEXT NOT NULL,
@@ -41,7 +39,6 @@ ALTER TABLE storage.warehouses
 ALTER COLUMN created_at SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
 
-
 CREATE TABLE storage.transactions (
 	id SERIAL PRIMARY KEY,
 	warehouse_id INTEGER REFERENCES storage.warehouses(id) NOT NULL,
@@ -49,7 +46,6 @@ CREATE TABLE storage.transactions (
 	quantity INTEGER NOT NULL,
 	unit_id INTEGER REFERENCES general.measure_units(id) NOT NULL
 );
-
 
 
 CREATE TABLE storage.warehouse_x_supply (

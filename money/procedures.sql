@@ -33,7 +33,6 @@ END;
 $$ LANGUAGE plpgsql;
 
 
-
 CREATE OR REPLACE PROCEDURE money.register_purchase(
 	p_currency_id INTEGER,
 	p_total_amount NUMERIC(10, 2),
