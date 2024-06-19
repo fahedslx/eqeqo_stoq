@@ -139,7 +139,7 @@ BEGIN
     v_quantity_converted := p_quantity;
   ELSE
     v_default_unit := p_unit;
-    -- Aquí debería ir la lógica de conversión de unidades, si es necesaria
+    -- Aqui deberia ir la logica de conversion de unidades, si es necesaria
     v_quantity_converted := p_quantity;
   END IF;
 
