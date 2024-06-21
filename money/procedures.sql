@@ -7,6 +7,7 @@
 	$$
 	DECLARE
 		v_purchase_id INTEGER;
+		v_transaction_id INTEGER;
 		pd RECORD;
 	BEGIN
 		-- Verify that the currency exists
@@ -38,14 +39,18 @@
 		END LOOP;
 
 		-- Update inventory and register money
-		FOR pd IN SELECT * FROM unnest(p_purchase_details) AS x(supply_id INTEGER, quantity NUMERIC, unit_price NUMERIC) LOOP
-			INSERT INTO storage.transactions (warehouse_id, supply_id, quantity, unit_id)
-			VALUES (1, pd.supply_id, pd.quantity, 1);
-
-			UPDATE storage.warehouse_x_supply
-			SET quantity = quantity + pd.quantity,
-				last_transaction_id = currval('storage.money_id_seq')
-			WHERE supply_id = pd.supply_id AND warehouse_id = 1;
-		END LOOP;
-	END;
+ 		FOR pd IN SELECT * FROM unnest(p_purchase_details) AS x LOOP
+ 			INSERT INTO storage.transactions (warehouse_id, supply_id, quantity, unit_id)
+ 			VALUES (1, pd.supply_id, pd.quantity, 1)
+			RETURNING id INTO v_transaction_id;
+ 
+			UPDATE storage.warehouse_x_supply wx
+			SET quantity = wx.quantity + pd.quantity,
+				last_transaction_id = v_transaction_id
+			FROM storage.transactions t
+			WHERE wx.supply_id = pd.supply_id
+			AND wx.warehouse_id = 1
+			AND wx.id = t.warehouse_x_supply_id;
+ 		END LOOP;
+ 	END;
 	$$ LANGUAGE plpgsql;
