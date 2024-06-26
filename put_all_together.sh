@@ -7,10 +7,10 @@ all="all.sql"
 > "$all"
 
 # List of directories
-directories=("general" "storage" "manufacturing" "transactions")
+directories=("general" "storage" "manufacturing" "people" "money")
 
 # List of file types
-types=("structure.sql" "procedures.sql" "content.sql")
+types=("db.sql" "structure.sql" "procedures.sql" "content.sql")
 
 # Loop through each directory and file type
 for dir in "${directories[@]}"; do

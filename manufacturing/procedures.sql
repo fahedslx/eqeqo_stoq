@@ -7,7 +7,7 @@ $$
 DECLARE
 	v_supply_id INT;
 	v_recipe_id INT;
-	v_unit_id INT;
+	v_unit_symbol TEXT;
 BEGIN
 	-- Check if the supply exists
 	SELECT id INTO v_supply_id FROM storage.supplies WHERE name = p_supply_name;
@@ -16,14 +16,14 @@ BEGIN
 	END IF;
 
 	-- Check if the unit exists
-	SELECT id INTO v_unit_id FROM general.measure_units WHERE symbol = p_result_unit;
+	SELECT symbol INTO v_unit_symbol FROM general.measure_units WHERE symbol = p_result_unit;
 	IF NOT FOUND THEN
 		RAISE EXCEPTION 'Unit % not found.', p_result_unit;
 	END IF;
 
 	-- Insert the recipe and link it to the supply
-	INSERT INTO manufacturing.recipes (result_supply_id, result_amount, result_unit_id)
-	VALUES (v_supply_id, p_result_amount, v_unit_id)
+	INSERT INTO manufacturing.recipes (result_supply_id, result_amount, result_unit_symbol)
+	VALUES (v_supply_id, p_result_amount, v_unit_symbol)
 	RETURNING id INTO v_recipe_id;
 
 	-- Log the created recipe ID
@@ -45,7 +45,7 @@ $$
 DECLARE
 	v_supply_id INT;
 	v_recipe_id INT;
-	v_unit_id INT;
+	v_unit_symbol INT;
 BEGIN
 	-- Attempt to create the supply
 	BEGIN
@@ -70,13 +70,13 @@ CREATE OR REPLACE PROCEDURE manufacturing.add_supply_to_recipe(
 	p_recipe_name TEXT,
 	p_supply_name TEXT,
 	p_quantity NUMERIC,
-	p_unit TEXT
+	p_unit_symbol TEXT
 ) AS
 $$
 DECLARE
 	v_recipe_id INT;
 	v_supply_id INT;
-	v_unit_id INT;
+	v_unit_symbol TEXT;
 BEGIN
 	-- Check if the recipe exists
 	SELECT recipe_id INTO v_recipe_id FROM storage.supplies WHERE name = p_recipe_name;
@@ -91,14 +91,14 @@ BEGIN
 	END IF;
 
 	-- Check if the unit exists
-	SELECT id INTO v_unit_id FROM general.measure_units WHERE symbol = p_unit;
+	SELECT symbol INTO v_unit_symbol FROM general.measure_units WHERE symbol = p_unit_symbol;
 	IF NOT FOUND THEN
-		RAISE EXCEPTION 'Unit % not found.', p_unit;
+		RAISE EXCEPTION 'Unit % not found.', p_unit_symbol;
 	END IF;
 
 	-- Insert the supply and link it to the recipe
-	INSERT INTO manufacturing.recipes_ingredients (recipe_id, supply_id, quantity, unit_id)
-	VALUES (v_recipe_id, v_supply_id, p_quantity, v_unit_id);
+	INSERT INTO manufacturing.recipes_ingredients (recipe_id, supply_id, quantity, unit_symbol)
+	VALUES (v_recipe_id, v_supply_id, p_quantity, v_unit_symbol);
 END;
 $$ LANGUAGE plpgsql;
 
@@ -106,7 +106,7 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION manufacturing.calculate_ingredients_quantity_for_recipe(
   p_recipe_name TEXT,
   p_quantity NUMERIC,
-  p_unit TEXT DEFAULT NULL
+  p_unit_symbol TEXT DEFAULT NULL
 )
 RETURNS TABLE (
   supply_name TEXT,
@@ -128,14 +128,14 @@ BEGIN
   END IF;
 
   -- Verify that the unit exists
-  IF p_unit IS NULL THEN
+  IF p_unit_symbol IS NULL THEN
     SELECT mu.symbol INTO v_default_unit
     FROM manufacturing.recipes r
-    JOIN general.measure_units mu ON r.unit_id = mu.id
+    JOIN general.measure_units mu ON r.unit_symbol = mu.id
     WHERE r.id = v_recipe_id;
     v_quantity_converted := p_quantity;
   ELSE
-    v_default_unit := p_unit;
+    v_default_unit := p_unit_symbol;
 		-- TODO: Logic for unit conversion
     v_quantity_converted := p_quantity;
   END IF;
@@ -152,7 +152,7 @@ BEGIN
       manufacturing.recipes r
       JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
       JOIN storage.supplies s ON ri.supply_id = s.id
-      JOIN general.measure_units mu ON ri.unit_id = mu.id
+      JOIN general.measure_units mu ON ri.unit_symbol = mu.id
     WHERE r.id = v_recipe_id
     UNION ALL
     SELECT
@@ -166,7 +166,7 @@ BEGIN
       JOIN manufacturing.recipes r ON it.recipe_id = r.id
       JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
       JOIN storage.supplies s ON ri.supply_id = s.id
-      JOIN general.measure_units mu ON ri.unit_id = mu.id
+      JOIN general.measure_units mu ON ri.unit_symbol = mu.id
     WHERE it.recipe_id IS NOT NULL
   )
   SELECT

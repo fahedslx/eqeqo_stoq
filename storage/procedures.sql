@@ -6,24 +6,19 @@ CREATE OR REPLACE PROCEDURE storage.create_supply(
 $$
 DECLARE
 	v_category_id INT;
-	v_basic_unit_id INT;
 	v_supply_id INT;
 BEGIN
 	-- Validate category
-	SELECT id INTO v_category_id FROM storage.supply_categories WHERE name = p_category;
+	SELECT id INTO v_category_id
+	FROM storage.supply_categories
+	WHERE name = p_category;
 	IF v_category_id IS NULL THEN
-			RAISE EXCEPTION 'Category % not found', p_category;
-	END IF;
-
-	-- Validate basic unit
-	SELECT id INTO v_basic_unit_id FROM general.measure_units WHERE symbol = p_basic_unit;
-	IF v_basic_unit_id IS NULL THEN
-			RAISE EXCEPTION 'Basic unit % not found', p_basic_unit;
+		RAISE EXCEPTION 'Category % not found', p_category;
 	END IF;
 
 	-- Insert supply
-	INSERT INTO storage.supplies (name, category_id, basic_unit_id)
-	VALUES (p_name, v_category_id, v_basic_unit_id)
+	INSERT INTO storage.supplies (name, category_id, basic_unit_symbol)
+	VALUES (p_name, v_category_id, p_basic_unit)
 	RETURNING id INTO v_supply_id;
 END;
 $$ LANGUAGE plpgsql;
@@ -37,7 +32,7 @@ CREATE OR REPLACE PROCEDURE storage.update_supply(
 $$
 DECLARE
 	v_category_id INT;
-	v_basic_unit_id INT;
+	p_basic_unit INT;
 	v_supply_id INT;
 BEGIN
 	-- Validate category
@@ -46,18 +41,12 @@ BEGIN
 		RAISE EXCEPTION 'Category % not found', p_category;
 	END IF;
 
-	-- Validate basic unit
-	SELECT id INTO v_basic_unit_id FROM general.measure_units WHERE symbol = p_basic_unit;
-	IF v_basic_unit_id IS NULL THEN
-		RAISE EXCEPTION 'Basic unit % not found', p_basic_unit;
-	END IF;
-
 	-- Update supply
 	UPDATE storage.supplies
 	SET
 		name = p_name,
 		category_id = v_category_id,
-		basic_unit_id = v_basic_unit_id
+		basic_unit_symbol = p_basic_unit
 	WHERE
 		name = p_name;
 END;
@@ -83,10 +72,10 @@ DECLARE
 	v_warehouse_id INT;
 	v_supply_id INT;
 	v_warehouse_supply_id INT;
-	v_unit_id INT;
+	v_unit_symbol INT;
 BEGIN
 	-- Validate unit
-	SELECT id INTO v_unit_id FROM general.measure_units WHERE symbol = p_unit;
+	SELECT s INTO v_unit_symbol FROM general.measure_units WHERE symbol = p_unit;
 	IF NOT FOUND THEN
 		RAISE EXCEPTION 'Unit % not found', p_unit;
 	END IF;
@@ -117,7 +106,7 @@ BEGIN
 	WHERE warehouse_id = v_warehouse_id AND supply_id = v_supply_id;
 
 	-- Update transaction
-	INSERT INTO storage.transactions (warehouse_id, supply_id, quantity, unit_id)
-	VALUES (v_warehouse_id, v_supply_id, p_quantity, v_unit_id);
+	INSERT INTO storage.transactions (warehouse_id, supply_id, quantity, unit_symbol)
+	VALUES (v_warehouse_id, v_supply_id, p_quantity, v_unit_symbol);
 END;
 $$ LANGUAGE plpgsql;

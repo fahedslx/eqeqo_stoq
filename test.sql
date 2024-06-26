@@ -21,4 +21,7 @@
 SELECT * FROM money.purchases;
 
 -- use money.register_purchase
-CALL money.register_purchase('PEN'::TEXT, 1, 1, ARRAY[ROW(1, 1, 100, 10.0)]::money.purchase_details[]);
+CALL money.register_purchase('PEN'::TEXT, 1, 1);
+CALL money.register_purchase_detail(1, 1, 1000, 'g'::TEXT, 1000);
+SELECT * FROM money.view_purchase(1);
+SELECT * FROM money.view_purchase_detail(1, 1);

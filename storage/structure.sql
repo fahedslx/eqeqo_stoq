@@ -16,7 +16,7 @@ CREATE TABLE storage.supplies (
 	id SERIAL PRIMARY KEY,
 	name TEXT NOT NULL,
 	category_id INTEGER REFERENCES storage.supply_categories(id) NOT NULL,
-	basic_unit_id INTEGER REFERENCES general.measure_units(id) NOT NULL,
+	basic_unit_symbol TEXT REFERENCES general.measure_units(symbol) NOT NULL,
 	recipe_id INTEGER DEFAULT NULL,
 	created_at NUMERIC NOT NULL,
 	status BOOLEAN NOT NULL DEFAULT TRUE,
@@ -44,7 +44,7 @@ CREATE TABLE storage.transactions (
 	warehouse_id INTEGER REFERENCES storage.warehouses(id) NOT NULL,
 	supply_id INTEGER REFERENCES storage.supplies(id) NOT NULL,
 	quantity INTEGER NOT NULL,
-	unit_id INTEGER REFERENCES general.measure_units(id) NOT NULL
+	unit_symbol  TEXT REFERENCES general.measure_units(symbol) NOT NULL
 );
 
 
@@ -53,7 +53,7 @@ CREATE TABLE storage.warehouse_x_supply (
 	warehouse_id INTEGER REFERENCES storage.warehouses(id) NOT NULL,
 	supply_id INTEGER REFERENCES storage.supplies(id) NOT NULL,
 	quantity INTEGER NOT NULL DEFAULT 0,
-	unit_id INTEGER REFERENCES general.measure_units(id) NOT NULL,
+	unit_symbol  TEXT REFERENCES general.measure_units(symbol) NOT NULL,
 	status BOOLEAN NOT NULL DEFAULT TRUE,
 	constraint warehouse_id_supply_id_unique UNIQUE (warehouse_id, supply_id)
 );

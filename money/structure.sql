@@ -33,6 +33,7 @@ CREATE TABLE money.purchase_details (
   purchase_id INTEGER REFERENCES money.purchases(id) NOT NULL,
   supply_id INTEGER REFERENCES storage.supplies(id) NOT NULL,
   quantity INTEGER NOT NULL,
+  unit_symbol TEXT REFERENCES general.measure_units(symbol) NOT NULL,
   unit_price NUMERIC(10, 2) NOT NULL,
   PRIMARY KEY (purchase_id, supply_id),
   constraint purchase_id_supply_id_unique UNIQUE (purchase_id, supply_id)
@@ -49,7 +50,7 @@ ALTER TABLE money.sales
 ALTER COLUMN sale_time SET DEFAULT EXTRACT(EPOCH FROM NOW());
 
 
-CREATE TABLE money.sales_details (
+CREATE TABLE money.sale_details (
   id SERIAL PRIMARY KEY,
   sale_id INTEGER REFERENCES money.sales(id) NOT NULL,
   supply_id INTEGER REFERENCES storage.supplies(id) NOT NULL,
