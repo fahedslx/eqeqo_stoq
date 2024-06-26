@@ -5,10 +5,10 @@ CALL manufacturing.add_supply_to_recipe('jarabe de azucar', 'agua', 500, 'ml');
 
 CALL manufacturing.create_supply_and_link_recipe('cebolla caramelizada', 'preparaciones', 450, 'g');
 CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'cebolla morada', 400, 'g');
-CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'aceite vegetal', 5, 'g');
-CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'pimienta negra', 5, 'g');
-CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'vinagre blanco', 5, 'g');
-CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'sillao', 12, 'g');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'aceite vegetal', 5, 'ml');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'pimienta negra', 2, 'g');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'vinagre blanco', 5, 'ml');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'sillao', 12, 'ml');
 CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'azucar rubio', 17, 'g');
 
 CALL manufacturing.create_supply_and_link_recipe('hamburguesa', 'preparaciones', 1, 'u');

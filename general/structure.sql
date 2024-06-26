@@ -4,18 +4,19 @@ CREATE SCHEMA general;
 CREATE TABLE general.measure_units (
 	symbol TEXT NOT NULL,
 	name TEXT NOT NULL,
+	is_base_unit BOOLEAN NOT NULL DEFAULT FALSE,
 	constraint symbol_unique UNIQUE (symbol)
 );
 
 
-CREATE TABLE general.measure_equivalences (
+CREATE TABLE general.exchange_rates (
 	id SERIAL PRIMARY KEY,
-	unit_i TEXT REFERENCES general.measure_units(symbol) NOT NULL,
-	unit_o TEXT REFERENCES general.measure_units(symbol) NOT NULL,
-	quantity NUMERIC(10, 2) NOT NULL,
+	from_unit TEXT REFERENCES general.measure_units(symbol) NOT NULL,
+	to_unit TEXT REFERENCES general.measure_units(symbol) NOT NULL,
+	exchange_rate NUMERIC NOT NULL,
 	moment_start NUMERIC NOT NULL,
 	moment_end NUMERIC NOT NULL DEFAULT 0,
-	constraint unit_i_unit_o_unique UNIQUE (unit_i, unit_o)
+	constraint from_unit_to_unit_unique UNIQUE (from_unit, to_unit)
 );
-ALTER TABLE general.measure_equivalences
+ALTER TABLE general.exchange_rates
 ALTER COLUMN moment_start SET DEFAULT EXTRACT(EPOCH FROM NOW());

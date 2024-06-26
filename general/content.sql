@@ -1,30 +1,30 @@
 -- measure units
-INSERT INTO general.measure_units (name, symbol)
+INSERT INTO general.measure_units (name, symbol, is_base_unit)
 VALUES
 	-- counting units
-	('unidad', 'u'),
-	('decena', 'dec'),
-	('docena', 'doc'),
-	('ciento', 'cien'),
-	('millar', 'mil'),
+	('unidad', 'u', true),
+	('decena', 'dec', false),
+	('docena', 'doc', false),
+	('ciento', 'cien', false),
+	('millar', 'mil', false),
 	-- weight units
-	('gramo', 'g'),
-	('kilogramo', 'kg'),
-	('miligramo', 'mg'),
+	('gramo', 'g', true),
+	('kilogramo', 'kg', false),
+	('miligramo', 'mg', false),
 	-- length units
-	('metro', 'm'),
-	('centimetro', 'cm'),
-	('milimetro', 'mm'),
+	('metro', 'm', true),
+	('centimetro', 'cm', false),
+	('milimetro', 'mm', false),
 	-- volume units
-	('litro', 'l'),
-	('mililitro', 'ml'),
-	('onza', 'oz'),
-	-- volume units
-	('sol', 'pen'),
-	('dolar', 'usd');
+	('litro', 'l', true),
+	('mililitro', 'ml', false),
+	('onza', 'oz', false),
+	-- money units
+	('sol', 'pen', true),
+	('dolar', 'usd', false);
 
 -- measure equivalences
-INSERT INTO general.measure_equivalences (unit_i, unit_o, quantity, moment_start)
+INSERT INTO general.exchange_rates (from_unit, to_unit, exchange_rate, moment_start)
 VALUES
 	('cien', 'u', 100, 0),
 	('dec', 'u', 10, 0),

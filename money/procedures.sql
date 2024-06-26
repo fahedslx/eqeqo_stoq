@@ -38,9 +38,9 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE PROCEDURE money.register_purchase_detail(
 	p_purchase_id INTEGER,
 	p_supply_id INTEGER,
-	p_quantity NUMERIC(10, 2),
+	p_quantity NUMERIC,
 	p_unit_symbol TEXT,
-	p_unit_price NUMERIC(10, 2)
+	p_unit_price NUMERIC
 ) AS
 $$
 DECLARE
@@ -73,6 +73,10 @@ BEGIN
 	VALUES (v_warehouse_id, p_supply_id, p_quantity, p_unit_symbol);
 
 	-- Update/insert the warehouse supply
+	UPDATE storage.supplies
+	SET unit_cost = p_unit_price
+	WHERE id = p_supply_id;
+	
 	IF EXISTS (
 		SELECT 1 FROM storage.warehouse_x_supply
 		WHERE warehouse_id = v_warehouse_id
@@ -127,7 +131,7 @@ CREATE OR REPLACE FUNCTION money.view_purchase_details(
 	supply_name TEXT,
 	quantity INTEGER,
 	unit_symbol TEXT,
-	unit_price NUMERIC(10, 2)
+	unit_price NUMERIC
 ) AS
 $$
 BEGIN

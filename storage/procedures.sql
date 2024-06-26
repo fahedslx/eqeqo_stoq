@@ -1,7 +1,8 @@
 CREATE OR REPLACE PROCEDURE storage.create_supply(
 	p_name TEXT,
 	p_category TEXT,
-	p_basic_unit TEXT
+	p_unit_symbol TEXT,
+	p_unit_cost NUMERIC DEFAULT NULL
 ) AS
 $$
 DECLARE
@@ -17,8 +18,8 @@ BEGIN
 	END IF;
 
 	-- Insert supply
-	INSERT INTO storage.supplies (name, category_id, basic_unit_symbol)
-	VALUES (p_name, v_category_id, p_basic_unit)
+	INSERT INTO storage.supplies (name, category_id, unit_symbol, unit_cost)
+	VALUES (p_name, v_category_id, p_unit_symbol, COALESCE(p_unit_cost, NULL::numeric))
 	RETURNING id INTO v_supply_id;
 END;
 $$ LANGUAGE plpgsql;
@@ -27,12 +28,12 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE PROCEDURE storage.update_supply(
 	p_name TEXT,
 	p_category TEXT,
-	p_basic_unit TEXT
+	p_unit_symbol TEXT
 ) AS
 $$
 DECLARE
 	v_category_id INT;
-	p_basic_unit INT;
+	p_unit_symbol INT;
 	v_supply_id INT;
 BEGIN
 	-- Validate category
@@ -46,7 +47,7 @@ BEGIN
 	SET
 		name = p_name,
 		category_id = v_category_id,
-		basic_unit_symbol = p_basic_unit
+		unit_symbol = p_unit_symbol
 	WHERE
 		name = p_name;
 END;

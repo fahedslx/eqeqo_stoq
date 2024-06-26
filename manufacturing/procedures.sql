@@ -131,7 +131,7 @@ BEGIN
   IF p_unit_symbol IS NULL THEN
     SELECT mu.symbol INTO v_default_unit
     FROM manufacturing.recipes r
-    JOIN general.measure_units mu ON r.unit_symbol = mu.id
+    JOIN general.measure_units mu ON r.unit_symbol = mu.symbol
     WHERE r.id = v_recipe_id;
     v_quantity_converted := p_quantity;
   ELSE
@@ -152,7 +152,7 @@ BEGIN
       manufacturing.recipes r
       JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
       JOIN storage.supplies s ON ri.supply_id = s.id
-      JOIN general.measure_units mu ON ri.unit_symbol = mu.id
+      JOIN general.measure_units mu ON ri.unit_symbol = mu.symbol
     WHERE r.id = v_recipe_id
     UNION ALL
     SELECT
@@ -166,7 +166,7 @@ BEGIN
       JOIN manufacturing.recipes r ON it.recipe_id = r.id
       JOIN manufacturing.recipes_ingredients ri ON r.id = ri.recipe_id
       JOIN storage.supplies s ON ri.supply_id = s.id
-      JOIN general.measure_units mu ON ri.unit_symbol = mu.id
+      JOIN general.measure_units mu ON ri.unit_symbol = mu.symbol
     WHERE it.recipe_id IS NOT NULL
   )
   SELECT
@@ -179,5 +179,62 @@ BEGIN
     recipe_id IS NULL
   GROUP BY
     ingredient_supply_name, ingredient_unit;
+END;
+$$ LANGUAGE plpgsql;
+
+
+CREATE OR REPLACE FUNCTION manufacturing.calculate_ingredients_cost_for_recipe(
+	p_recipe_name TEXT,
+	p_quantity NUMERIC,
+	p_unit_symbol TEXT
+) RETURNS TABLE (
+	supply_name TEXT,
+	total_quantity NUMERIC,
+	unit TEXT,
+	cost NUMERIC
+) AS $$
+DECLARE
+	v_ingredients RECORD;
+BEGIN
+	-- Get the list of ingredients
+	-- RAISE NOTICE 'Params: %, %, %', p_recipe_name, p_quantity, p_unit_symbol;
+	RETURN QUERY
+	SELECT
+		i.supply_name,
+		i.total_quantity,
+		i.unit,
+		s.unit_cost * i.total_quantity AS cost
+	FROM manufacturing.calculate_ingredients_quantity_for_recipe(
+		p_recipe_name,
+		p_quantity,
+		p_unit_symbol
+	) AS i
+	JOIN storage.supplies s ON i.supply_name = s.name;
+END;
+$$ LANGUAGE plpgsql;
+
+
+CREATE OR REPLACE FUNCTION manufacturing.calculate_total_cost_for_recipe(
+	p_recipe_name TEXT,
+	p_quantity NUMERIC,
+	p_unit_symbol TEXT
+) RETURNS NUMERIC AS $$
+DECLARE
+	v_ingredients_cost RECORD;
+	v_total_cost NUMERIC := 0;
+BEGIN
+	-- Get the list of ingredients costs
+	FOR v_ingredients_cost IN
+		SELECT supply_name, total_quantity, unit, cost FROM manufacturing.calculate_ingredients_cost_for_recipe(
+			p_recipe_name,
+			p_quantity,
+			p_unit_symbol
+		)
+	LOOP
+		v_total_cost := v_total_cost + v_ingredients_cost.cost;
+	END LOOP;
+
+	-- Return the total cost
+	RETURN v_total_cost;
 END;
 $$ LANGUAGE plpgsql;
