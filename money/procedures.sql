@@ -119,32 +119,29 @@ END;
 $$ LANGUAGE plpgsql;
 
 
-CREATE OR REPLACE FUNCTION money.view_purchase_detail(
-	p_purchase_id INTEGER,
-	p_detail_id INTEGER
+CREATE OR REPLACE FUNCTION money.view_purchase_details(
+	p_purchase_id INTEGER
 ) RETURNS TABLE (
-	id INTEGER,
 	purchase_id INTEGER,
 	supply_id INTEGER,
 	supply_name TEXT,
-	quantity NUMERIC(10, 2),
+	quantity INTEGER,
 	unit_symbol TEXT,
 	unit_price NUMERIC(10, 2)
 ) AS
 $$
 BEGIN
+	RETURN QUERY
 	SELECT
-		pd.id,
 		pd.purchase_id,
 		pd.supply_id,
 		s.name AS supply_name,
 		pd.quantity,
 		pd.unit_symbol,
 		pd.unit_price
-	FROM money.purchase_details pd
+	FROM money.purchases p
+	JOIN money.purchase_details pd ON p.id = pd.purchase_id
 	JOIN storage.supplies s ON pd.supply_id = s.id
-	WHERE pd.purchase_id = p_purchase_id
-	AND pd.id = p_detail_id;
+	WHERE pd.purchase_id = p_purchase_id;
 END;
 $$ LANGUAGE plpgsql;
-

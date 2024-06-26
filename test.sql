@@ -7,7 +7,7 @@
 
 -- select all products for hamburguesa
 -- SELECT * FROM manufacturing.calculate_ingredients_quantity_for_recipe(
--- 	'hamburguesa', 1, 'unid'
+-- 	'hamburguesa', 1, 'u'
 -- );
 
 -- increment supply quantity
@@ -18,10 +18,13 @@
 
 
 -- Insert money purchase
-SELECT * FROM money.purchases;
+-- SELECT * FROM money.purchases;
 
 -- use money.register_purchase
-CALL money.register_purchase('PEN'::TEXT, 1, 1);
-CALL money.register_purchase_detail(1, 1, 1000, 'g'::TEXT, 1000);
-SELECT * FROM money.view_purchase(1);
-SELECT * FROM money.view_purchase_detail(1, 1);
+-- CALL money.register_purchase('PEN'::TEXT, 1, 1);
+-- CALL money.register_purchase_detail(1, 1, 250, 'g'::TEXT, 1000);
+-- CALL money.register_purchase_detail(1, 2, 1, 'u'::TEXT, 1000);
+-- SELECT * FROM money.view_purchase(1);
+-- SELECT * FROM money.view_purchase_details(1);
+
+
