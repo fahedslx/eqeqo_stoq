@@ -1,5 +1,3 @@
-\c devdb;
-
 -- -- select all products for hamburguesa
 -- SELECT * FROM manufacturing.calculate_ingredients_quantity_for_recipe(
 -- 	'hamburguesa', 1, 'u'

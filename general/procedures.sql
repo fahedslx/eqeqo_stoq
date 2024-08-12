@@ -28,4 +28,4 @@ BEGIN
 	END IF;
 	RETURN p_quantity * v_exchange_rate;
 END;
-$$ LANGUAGE plpgsql
+$$ LANGUAGE plpgsql;
