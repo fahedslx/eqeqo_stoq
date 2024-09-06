@@ -1,3 +1,57 @@
+-- Content of ./general/content.sql
+
+-- measure units
+INSERT INTO general.measure_units (name, symbol, is_base_unit)
+VALUES
+	-- counting units
+	('unidad', 'u', true),
+	('decena', 'dec', false),
+	('docena', 'doc', false),
+	('ciento', 'cien', false),
+	('millar', 'mil', false),
+	-- weight units
+	('gramo', 'g', true),
+	('kilogramo', 'kg', false),
+	('miligramo', 'mg', false),
+	-- length units
+	('metro', 'm', true),
+	('centimetro', 'cm', false),
+	('milimetro', 'mm', false),
+	-- volume units
+	('litro', 'l', true),
+	('mililitro', 'ml', false),
+	('onza', 'oz', false),
+	-- money units
+	('sol', 'pen', true),
+	('dolar', 'usd', false);
+
+-- measure equivalences
+INSERT INTO general.exchange_rates (from_unit, to_unit, exchange_rate, moment_start)
+VALUES
+	('cien', 'u', 100, 0),
+	('dec', 'u', 10, 0),
+	('doc', 'u', 12, 0),
+	('mil', 'u', 1000, 0),
+	('u', 'cien', 0.01, 0),
+	('u', 'dec', 0.1, 0),
+	('u', 'doc', 1/12, 0),
+	('u', 'mil', 0.001, 0),
+	('g', 'kg', 0.001, 0),
+	('g', 'mg', 1000, 0),
+	('kg', 'g', 1000, 0),
+	('mg', 'g', 0.001, 0),
+	('cm', 'm', 0.01, 0),
+	('cm', 'mm', 1000, 0),
+	('m', 'cm', 100, 0),
+	('mm', 'cm', 0.001, 0),
+	('l', 'ml', 1000, 0),
+	('l', 'oz', 33.814, 0),
+	('ml', 'l', 0.001, 0),
+	('oz', 'l', 0.0295735, 0);
+
+
+-- Content of ./storage/content.sql
+
 -- warehouses
 INSERT INTO storage.warehouses (id, "name", description)
 VALUES
@@ -82,3 +136,46 @@ CALL storage.create_supply('wiski', 'bebidas', 'u');
 INSERT INTO storage.warehouse_x_supply (warehouse_id, supply_id, quantity, unit_symbol)
 VALUES
 	(1, 10, 100, 'l');
+
+
+-- Content of ./manufacturing/content.sql
+
+-- create recipes
+CALL manufacturing.create_supply_and_link_recipe('jarabe de azucar', 'abarrotes', 500, 'g');
+CALL manufacturing.add_supply_to_recipe('jarabe de azucar', 'azucar rubio', 150, 'g');
+CALL manufacturing.add_supply_to_recipe('jarabe de azucar', 'agua', 500, 'ml');
+
+CALL manufacturing.create_supply_and_link_recipe('cebolla caramelizada', 'preparaciones', 450, 'g');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'cebolla morada', 400, 'g');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'aceite vegetal', 5, 'ml');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'pimienta negra', 2, 'g');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'vinagre blanco', 5, 'ml');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'sillao', 12, 'ml');
+CALL manufacturing.add_supply_to_recipe('cebolla caramelizada', 'azucar rubio', 17, 'g');
+
+CALL manufacturing.create_supply_and_link_recipe('hamburguesa', 'preparaciones', 1, 'u');
+CALL manufacturing.add_supply_to_recipe('hamburguesa', 'pan yema', 1, 'u');
+CALL manufacturing.add_supply_to_recipe('hamburguesa', 'lechuga organica', 10, 'g');
+CALL manufacturing.add_supply_to_recipe('hamburguesa', 'queso dambo', 25, 'g');
+CALL manufacturing.add_supply_to_recipe('hamburguesa', 'carne molida', 150, 'g');
+CALL manufacturing.add_supply_to_recipe('hamburguesa', 'cebolla caramelizada', 10, 'g');
+
+
+
+-- Content of ./people/content.sql
+
+INSERT INTO people.person (name, person_type, document_type, document_number)
+VALUES
+  ('admin', 'N', 'DNI', '00000001'),
+  ('user', 'N', 'DNI', '00000002'),
+  ('cliente', 'N', 'DNI', '00000003'),
+  ('proveedor', 'N', 'DNI', '00000004');
+	
+	
+	
+-- Content of ./money/content.sql
+
+INSERT INTO money.currencies (symbol, name)
+VALUES
+  ('USD', 'dolar estadounidense'),
+  ('PEN', 'sol peruano');
